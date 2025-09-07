@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.herry</groupId>
+    <artifactId>school-friend</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>school-friend</name>
+    <description>school-friend</description>
+
+    <!-- 父项目 Spring Boot 配置 -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.5</version> <!-- 你的Spring Boot版本 -->
+        <relativePath/> <!-- 默认继承父项目配置 -->
+    </parent>
+
+    <properties>
+        <java.version>17</java.version> <!-- 指定 JDK 版本 -->
+        <spring-cloud.version>2023.0.0</spring-cloud.version> <!-- Spring Cloud 版本 -->
+    </properties>
+
+    <!-- 依赖管理部分 -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- Spring Boot 版本 -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>3.5.5</version> <!-- 你使用的Spring Boot版本 -->
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+
+            <!-- Spring Cloud 版本 -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version> <!-- 使用动态配置的 Spring Cloud 版本 -->
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+
+            <!-- Nacos 服务发现与配置 -->
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+            </dependency>
+
+            <!-- Spring Cloud Gateway -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-starter-gateway</artifactId>
+            </dependency>
+
+            <!-- Spring Data JPA -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-data-jpa</artifactId>
+            </dependency>
+
+            <!-- HikariCP 数据库连接池 -->
+            <dependency>
+                <groupId>com.zaxxer</groupId>
+                <artifactId>HikariCP</artifactId>
+            </dependency>
+
+            <!-- 日志框架 -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-logging</artifactId>
+            </dependency>
+
+            <!-- Apache Commons IO -->
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-io</artifactId>
+            </dependency>
+
+            <!-- 其他公共依赖 -->
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- 项目的子模块 -->
+    <modules>
+        <module>common</module> <!-- 不启动 -->
+        <module>user-service</module> <!-- 需要启动 -->
+        <module>admin-service</module> <!-- 需要启动 -->
+        <module>gateway</module> <!-- 需要启动 -->
+        <module>auth-service</module> <!-- 需要启动 -->
+    </modules>
+
+    <!-- 构建插件部分 -->
+    <build>
+        <plugins>
+            <!-- Spring Boot Maven 插件 -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
